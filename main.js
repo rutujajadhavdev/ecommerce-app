@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       cartTotalDisplay.textContent = `Total: Rs.${cartTotal}`;
 
-      popupOverlay.style.display = "flex";
+      popupOverlay.classList.remove("hidden");
 
       document.querySelectorAll(".delete-item").forEach((btn) => {
         btn.addEventListener("click", (e) => {
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cartItemsDisplay.innerHTML = `<h5>Your cart is empty!Add some products</h5>
        <img src="./images/emptyCart.jpg" alt="">`;
       cartTotalDisplay.textContent = "";
-      popupOverlay.style.display = "flex";
+      popupOverlay.classList.remove("hidden");
     }
   }
 
@@ -146,6 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //Close Pop-up
   document.getElementById("close-popup").addEventListener("click", function () {
-    document.getElementById("popup-overlay").style.display = "none";
+    popupOverlay.classList.add("hidden");
   });
 });
